@@ -29,6 +29,7 @@ def proxy(password,id, string):
   
 
   data = request.get_json(force = True)
+  print(data)
 
   if 'NotificationId' in data:
     newData = {
