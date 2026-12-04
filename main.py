@@ -29,7 +29,6 @@ def proxy(password,id, string):
   
 
   data = request.get_json(force = True)
-  print(data)
 
   if 'NotificationId' in data:
     newData = {
@@ -59,6 +58,10 @@ def proxy(password,id, string):
     for alignment, amount in data['climbs'].items():
       db.hset(key,alignment + "_climbs",amount)
 
+    #basic
+    for alignment, record in data['records']['basic'].items():
+      db.hset(key,alignment + "_basic",record)
+      
     #classic
     for alignment, record in data['records']['classic'].items():
       db.hset(key,alignment + "_classic",record)
@@ -70,7 +73,9 @@ def proxy(password,id, string):
     #infinite
     for alignment, record in data['records']['infinite'].items():
       db.hset(key,alignment + "_infinite",record)
-  
+
+    db.hset(key,'wins',data['wins'])
+
     print('success')
     return "", 200 #success
 
